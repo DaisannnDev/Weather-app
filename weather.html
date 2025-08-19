@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather Report</title>
+  <link rel="stylesheet" href="weather.css">
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <span aria-hidden>🌤️</span>
+      <h1>Weather Report</h1>
+      <div class="actions">
+        <input id="q" type="search" placeholder="Enter a city name" />
+        <button id="searchBtn" class="primary">Search</button>
+        <button id="geoBtn">Use my location</button>
+        <select id="units">
+          <option value="metric">°C / km/h</option>
+          <option value="imperial">°F / mph</option>
+        </select>
+        <button id="themeBtn" title="Toggle theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Current weather -->
+    <section class="card">
+      <div class="inner current">
+        <div>
+          <div class="city" id="city">—</div>
+          <div class="desc" id="summary">Search a city or use your location</div>
+          <div class="meta"><span id="updated" class="muted"></span></div>
+        </div>
+        <div class="temp" id="temp">—</div>
+        <div class="meta">
+          <span class="badge" id="feels">Feels: —</span>
+          <span class="badge" id="wind">Wind: —</span>
+          <span class="badge" id="humidity">Humidity: —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hourly next 24h -->
+    <section class="card">
+      <div class="inner">
+        <h3 style="margin:0 0 10px">Next 24 hours</h3>
+        <div class="hourly" id="hourly"></div>
+      </div>
+    </section>
+
+    <!-- 7‑day forecast -->
+    <section class="grid cols">
+      <div class="card" style="grid-column:1/-1">
+        <div class="inner">
+          <h3 style="margin:0 0 10px">7‑day forecast</h3>
+          <div class="days" id="days"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">Data by Open‑Meteo • No API key required</div>
+
+  <script src="weather.js"></script>
+</body>
+</html>
+
+

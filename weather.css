@@ -1,0 +1,218 @@
+:root {
+  --bg: #f6f5f2;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --ok: #10b981;   /* teal */
+  --warn: #f59e0b; /* amber */
+  --bad: #ef4444;  /* red */
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+  --surface-grad: radial-gradient(900px 520px at 110% 10%, rgba(185,122,87,.07), transparent 55%);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #60a5fa;
+  --shadow: 0 12px 32px rgba(0,0,0,.35);
+  --surface-grad: radial-gradient(900px 520px at 110% 10%, rgba(211,166,122,.08), transparent 55%);
+}
+
+/* ========== GLOBAL ========== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial;
+  color: var(--text);
+  background: var(--bg);
+  background-image: var(--surface-grad);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: rgba(79,124,172,.22); }
+
+/* ========== HEADER ========== */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+.top {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+.top h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+input[type="search"], button, select {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+}
+input[type="search"] {
+  padding: 10px 12px;
+  min-width: 240px;
+}
+button {
+  padding: 10px 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  border: none;
+}
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+select {
+  padding: 10px 12px;
+}
+
+/* ========== MAIN ========== */
+main {
+  max-width: 1100px;
+  margin: 16px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 16px;
+}
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card .inner {
+  padding: 16px;
+}
+
+/* Current weather */
+.current {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.temp {
+  font-size: 48px;
+  font-weight: 700;
+}
+.city {
+  font-size: 20px;
+  font-weight: 600;
+}
+.desc {
+  color: var(--muted);
+}
+.meta {
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(96,165,250,.15);
+  font-size: 13px;
+}
+
+/* Hourly forecast */
+.hourly {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(90px,1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.hour {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-height: 110px;
+  transition: transform .15s ease;
+}
+.hour:hover {
+  transform: translateY(-3px);
+}
+.hour time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Daily forecast */
+.daily {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;   /* ชิดซ้าย */
+  max-width: fit-content;        /* <<< ขนาดพอดีเนื้อหา */
+}
+.day {
+  background: var(--panel);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  min-width: 120px;
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.day:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+}
+.day .name {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.day .range {
+  font-size: 14px;
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  margin: 8px auto 24px;
+  max-width: 1100px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 16px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .day { min-width: 100px; }
+}
+@media (max-width: 560px) {
+  input[type="search"] { min-width: 170px; }
+  .day { min-width: 90px; }
+}
